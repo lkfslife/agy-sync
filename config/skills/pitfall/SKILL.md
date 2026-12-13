@@ -1,6 +1,6 @@
 ---
 name: pitfall
-description: Capture a hard-won bug fix, environment gotcha, or recurring project trap from the current session by routing it into the smallest durable guardrail: a regression test, a 1-line project rule, or a concise pitfall note.
+description: "Capture a hard-won bug fix, environment gotcha, or recurring project trap from the current session by routing it into the smallest durable guardrail: a regression test, a 1-line project rule, or a concise pitfall note."
 disable-model-invocation: true
 ---
 
