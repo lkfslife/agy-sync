@@ -1,0 +1,10 @@
+*.bak
+*.bak.*
+.DS_Store
+Thumbs.db
+# Exclude any downloaded native binaries (e.g. impeccable launcher engine)
+*.exe
+*.dll
+*.bin
+*.node
+config/skills/impeccable/scripts/impeccable-engine*

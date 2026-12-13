@@ -1,0 +1,20 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Taipei 0 9 * * 0",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "這是每週日的無人值守更新檢查排程（Weekly AGY Update Check）。請直接執行以下純唯讀檢查與紀錄步驟，不要等待確認，也絕不要自動安裝、升級、pull 或修改任何外掛、Skill 或設定檔：\n\n1. 執行唯讀檢查腳本：`node {{HOME_POSIX}}/.gemini/config/sidecars/weekly-update-check/check-updates.mjs`。\n2. 使用 `read_file` 讀取 `{{HOME_POSIX}}/.gemini/config/update-history.md`（若檔案不存在則新建，頂部標題為 `# AGY 每週更新檢查紀錄`）。\n3. 使用 `write_file`（`Overwrite: true`）在標題下方以**倒序追加**（最新一週在最上面，保留所有既有歷史紀錄）寫入本週檢查區塊，並保留腳本輸出的 `<!-- matt-pocock-sha: ... -->` 標記供下週比對：\n   - 若所有項目皆為最新且無檢查錯誤：寫入一行精簡紀錄 `## YYYY-MM-DD（週日 HH:mm）— 全部皆為最新（自動結案）`（附帶 `<!-- matt-pocock-sha: ... -->`），並簡要回報。\n   - 若有任何項目有更新、首次建檔、同步差異或檢查錯誤：寫入完整區塊，包含 `決策狀態：待決定`、檢查摘要表格（欄位：項目｜本機｜上游｜狀態｜處置，處置欄先填 `待決定` 或 `-`）與 `備註／原因：（待填）`。在對話結尾列出明確的回覆選項，提醒使用者可直接在本對話回覆（例如「全部更新」「只更新 agy-fast」「本週不更新，原因：…」）。\n\n後續追蹤規則（僅當使用者之後在此對話回覆決策時執行）：\n- 若使用者決定更新全部或指定項目：先確認並執行對應更新（例如 `npx -y agy-fast install`、`git -C ... pull --ff-only`、`setup.ps1` 或 `/agy-sync`），完成後務必將 `{{HOME_POSIX}}/.gemini/config/update-history.md` 中本週區塊的決策狀態回寫為 `已更新` 或 `部分更新`（含更新時間、結果，並同步更新 `matt-pocock-sha` 若有更新 Matt Pocock skills）。\n- 若使用者決定本週不更新：不動任何外掛，直接將本週區塊的決策狀態回寫為 `略過`（含時間與使用者說明的原因）。"
+  ],
+  "restart_policy": "always",
+  "display_name": "Weekly AGY Update Check",
+  "description": "Every Sunday at 9:00 AM (Asia/Taipei), runs a read-only update check for agy-fast, usage-monitor, superpowers, Matt Pocock skills, and agy-sync, and logs results to update-history.md.",
+  "agent_permissions": {
+    "access_grants": [
+      "command(node {{HOME_POSIX}}/.gemini/config/sidecars/weekly-update-check/check-updates.mjs)",
+      "read_file({{HOME_POSIX}}/.gemini/config/update-history.md)",
+      "write_file({{HOME_POSIX}}/.gemini/config/update-history.md)"
+    ]
+  }
+}

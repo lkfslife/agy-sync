@@ -1,0 +1,22 @@
+{
+  "agy-context-guard": {
+    "enabled": true,
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node \"./skills/agy-context-guard/scripts/guard-hook.mjs\"",
+        "timeout": 5
+      }
+    ]
+  },
+  "agy-sync": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node \"./skills/agy-sync/scripts/sync-check.mjs\" --hook",
+        "timeout": 5
+      }
+    ]
+  }
+}
